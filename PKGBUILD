@@ -14,7 +14,7 @@ build() {
 }
 check() {
     cd "$startdir"
-    go test ./...
+    go test .
     python -m unittest test_waybar
 }
 package() {
