@@ -1,6 +1,8 @@
 # Flow для Arch Linux
 
-**1.0.0 · Arch Linux · x86_64** · [Flow для macOS](https://github.com/1chosethis/Flow)
+**1.0.0 · Arch Linux · x86_64** · [Flow для macOS](https://github.com/1chosethis/Flow) · [Windows](https://github.com/1chosethis/Flow-Windows)
+
+[**Скачать для Arch Linux**](https://github.com/1chosethis/Flow-Arch/releases/download/v1.0.0/flow-desktop-1.0.0-1-x86_64.pkg.tar.zst) · [SHA-256](https://github.com/1chosethis/Flow-Arch/releases/download/v1.0.0/SHA256SUMS.txt) · [Сообщить об ошибке](https://github.com/1chosethis/Flow-Arch/issues/new)
 
 Одна панель для Happ, TG WS Proxy и Zapret. Нажми на название, чтобы открыть управление, или на статус, чтобы увидеть результат проверки и короткий план действий.
 
@@ -19,7 +21,7 @@
 sudo pacman -U ./flow-desktop-1.0.0-1-x86_64.pkg.tar.zst
 ```
 
-Открой **Flow** в меню приложений или выполни `flow`. Можно использовать обычное окно без Waybar. Пакет зависит от GTK 3, WebKitGTK 4.1, Python, PyGObject, gtk-layer-shell, systemd и xdg-utils. Это локальная сборка без подписи репозитория Arch.
+Открой **Flow** в меню приложений или выполни `flow`. Можно использовать обычное окно без Waybar. Пакет зависит от GTK 3, WebKitGTK 4.1, Python, PyGObject, gtk-layer-shell, systemd и xdg-utils. Пакет распространяется без подписи репозитория Arch.
 
 ## Кнопка в Waybar
 
@@ -70,7 +72,7 @@ sudo pacman -U ./flow-desktop-1.0.0-1-x86_64.pkg.tar.zst
 
 Установи base-devel и Go 1.27.5 или новее. В корне репозитория выполни `makepkg -si` от обычного пользователя. Для отдельных проверок используй `go test ./...` и `python -m unittest test_waybar`.
 
-Эта первая сборка подготовлена на Mac. Интерфейс проверен на тестовых данных в WebKit. Запуск на Arch Linux · x86_64 ещё предстоит проверить. Перед публикацией проверь открытие, выбор источника Happ, фактические подключения, команды службы и автозапуск.
+Эта первая сборка подготовлена на Mac. Интерфейс проверен на тестовых данных в WebKit. Запуск на Arch Linux · x86_64 ещё предстоит проверить. Если встретишь ошибку, укажи в Issues версию системы и шаги для повторения. Удали со скриншотов ссылки на подписки и ключи прокси.
 
 ## История
 
