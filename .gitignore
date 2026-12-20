@@ -1,0 +1,10 @@
+build/
+dist/
+*.exe
+*.syso
+*.test
+.DS_Store
+__pycache__/
+*.pkg.tar.*
+pkg/
+src/

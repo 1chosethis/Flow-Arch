@@ -1,0 +1,23 @@
+name: Arch Linux
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - run: pacman -Syu --noconfirm git go python gtk3 webkit2gtk-4.1 gtk-layer-shell python-gobject xdg-utils xorg-server-xvfb xorg-xauth dbus
+      - uses: actions/checkout@v5
+      - name: Build as an unprivileged user
+        run: |
+          useradd -m builder
+          chown -R builder:builder .
+          runuser -u builder -- makepkg --noconfirm
+          pacman -U --noconfirm ./flow-desktop-*.pkg.tar.zst
+          flow --version
+          runuser -u builder -- dbus-run-session -- xvfb-run -a python -c "import gi; gi.require_version('WebKit2','4.1'); gi.require_version('GtkLayerShell','0.1'); from gi.repository import WebKit2,GtkLayerShell"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Flow-Arch
+          path: '*.pkg.tar.zst'

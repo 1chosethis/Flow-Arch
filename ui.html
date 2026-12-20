@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru" class="@MODE@"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Flow</title>
+<style>
+:root{color-scheme:light dark;--surface:#f6f7fc;--plate:#ffffffad;--text:#182038;--minor:#616b80;--line:#2234601c;--soft:#3a507710;--accent:#2759d9;--green:#00785a;--red:#c03446;--glass:#f7f9ffe8;--shine:#aec8ff66}
+@media(prefers-color-scheme:dark){:root{--surface:#151620;--plate:#0c0d1687;--text:#f5f6fd;--minor:#b2b6c8;--line:#e9eaff1c;--soft:#bbc4ff13;--accent:#9dbaff;--green:#4bdfaa;--red:#ff7880;--glass:#141522ed;--shine:#4650b944}}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{color:var(--text);background:var(--surface);font:14px/1.4 "Segoe UI Variable","Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}#shell{max-width:640px;margin:auto;height:100%;display:flex;flex-direction:column;position:relative;background:radial-gradient(ellipse at 100% -10%,var(--shine),transparent 62%),linear-gradient(140deg,var(--glass),var(--surface));overflow:hidden}
+.panel body{background:transparent}.panel #shell{border-radius:29px;border:1px solid var(--line);box-shadow:inset 0 1px #ffffff4a,inset 0 -1px #ffffff25;background:radial-gradient(ellipse at 92% 0%,var(--shine),transparent 62%),var(--glass);transform-origin:86% 0;animation:arrive .33s cubic-bezier(.16,.84,.24,1.07)}.panel #shell.out{animation:depart .2s ease-in forwards}
+@keyframes arrive{from{opacity:0;transform:translateY(-28%) scale(.68,.3)}}@keyframes depart{to{opacity:0;transform:translateY(-30%) scale(.62,.26)}}
+button,select,input{font:inherit;color:inherit;background:transparent;min-width:0;border:0}button,select{cursor:pointer}button{padding:0;font-weight:600;border-radius:11px;transition:background .16s,transform .16s}button:hover{background:var(--soft)}button:active{transform:scale(.965)}button:disabled{opacity:.55;cursor:wait}:focus-visible{outline:2px solid var(--accent);outline-offset:1px}svg{height:19px;width:19px;flex:none;vertical-align:middle}header,footer,.row,.flex,.service,.btn,.pill,.field,.line{display:flex;align-items:center}header{padding:20px 20px 15px;gap:11px}footer{padding:12px 20px 17px;gap:8px;font-size:12px;color:var(--minor)}main{overflow:auto;padding:1px 19px 8px;scrollbar-width:thin;flex:1;min-height:0}.grow{flex:1;min-width:0}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-.7px;line-height:1.15}h2{font-size:18px;letter-spacing:-.25px}h3{font-size:13px;margin:17px 2px 8px}small,.muted{color:var(--minor);font-size:12px;font-weight:450}.icon,.brand{display:grid;place-items:center;border-radius:12px;height:36px;width:36px;flex:none;color:white;background:linear-gradient(145deg,#708cff,#3455e3);box-shadow:inset 0 1px 1px #ffffff75,0 3px 7px #0001}.icon svg,.brand svg{height:22px;width:22px}.brand{position:relative;width:38px;height:38px}.brand:hover{background:linear-gradient(145deg,#708cff,#3455e3)}.brand svg{position:absolute;transition:transform .4s cubic-bezier(.22,.82,.15,1),opacity .25s}.brand svg+svg{transform:scale(.3) rotate(-160deg);opacity:0}.brand:hover svg:first-child{transform:rotate(140deg) scale(.3);opacity:0}.brand:hover svg+svg{opacity:1;transform:none}
+.happ{background:linear-gradient(135deg,#7771ff,#4834cd)}.tg{background:linear-gradient(145deg,#37c2ff,#0877de)}.zap{background:linear-gradient(145deg,#d17aff,#8732dc)}
+.card{border:1px solid var(--line);background:var(--plate);border-radius:19px;overflow:hidden}.row{position:relative;gap:6px;padding:0 10px 0 5px}.row+.row:before{content:"";height:1px;position:absolute;top:0;left:60px;right:0;background:var(--line)}.service{flex:1;gap:11px;padding:14px 7px;text-align:left;font-size:15px;border-radius:14px}.service small{display:block;margin-top:2px}.pill,.btn{font-size:12px;gap:6px;justify-content:center;white-space:nowrap;background:var(--soft);border:1px solid transparent;padding:7px 11px}.pill{border-radius:22px;padding:6px 10px}.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}.good,.bad{color:var(--green);background:color-mix(in srgb,currentColor 10%,transparent)}.bad{color:var(--red)}.outline{border-color:currentColor}.blue{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}.btn:hover,.pill:hover{border-color:currentColor}.btn svg{height:16px;width:16px}.arrow{color:var(--minor);padding:6px 0}.arrow svg{width:15px}.line{justify-content:space-between;gap:10px;padding:11px 13px;text-align:left;width:100%;border-radius:0;font-size:13px}.line+.line{border-top:1px solid var(--line)}
+input[type=checkbox]{appearance:none;background:#8d93a570;width:36px;height:21px;border-radius:99px;margin:0;cursor:pointer;flex:none;padding:2px;transition:background .22s}input[type=checkbox]:checked{background:#237ffe}input[type=checkbox]:before{content:"";display:block;border-radius:50%;width:17px;height:17px;background:white;box-shadow:0 1px 4px #0003;transition:transform .22s}input[type=checkbox]:checked:before{transform:translateX(15px)}
+#ask{margin:8px 19px 0;display:flex;gap:8px;align-items:center;padding:7px 8px 7px 14px;background:var(--plate);border:1px solid var(--line);border-radius:24px;color:var(--accent)}#ask:focus-within{border-color:var(--accent)}#ask input{flex:1;outline:none;color:var(--text)}#ask button,.round{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center}#ask button{background:#3567ed;color:white}footer button{display:flex;gap:6px;align-items:center}
+#mask{position:absolute;inset:0;background:#05071566;display:flex;align-items:center;justify-content:center;padding:19px;z-index:2}#mask[hidden]{display:none}#modal{max-height:100%;overflow:auto;width:100%;border-radius:22px;background:var(--surface);padding:17px;box-shadow:0 20px 50px #0004;border:1px solid var(--line);animation:slide .18s ease-out}#modal p,.copy{margin:12px 0;line-height:1.52;overflow-wrap:anywhere}.flex,.field{gap:9px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.field{margin-top:7px}.field input,select{background:var(--soft);border-radius:9px;padding:8px;color:var(--text)}option{background:var(--surface)}.field input{flex:1;border:1px solid var(--line)}.error{color:var(--red);margin-top:10px;font-size:13px}.primary,.primary:hover{background:#3567ed;color:white}.steps{padding-left:21px}.steps li{margin:10px 0}.steps li::marker{font-weight:700;color:var(--accent)}#toast{position:absolute;bottom:10px;left:14px;right:14px;z-index:3;padding:12px;border-radius:14px;background:var(--text);color:var(--surface);box-shadow:0 8px 20px #0002;font-size:13px;text-align:center;pointer-events:none}.enter{animation:slide .2s ease-out}@keyframes slide{from{opacity:.3;transform:translateY(6px)}}
+@media(max-width:420px){.service{font-size:13px;gap:7px}.pill{font-size:11px;padding:6px 7px}.icon{width:31px;height:31px}.row{gap:2px;padding-right:6px}main{padding:1px 12px 6px}.btn{padding:7px 8px}header{padding:14px}.service small{font-size:11px}}
+@media(max-height:510px){header{padding:14px 18px 10px}.service{padding-block:10px}footer{padding:9px 18px 12px}h3{margin:12px 2px 6px}.line{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body><div id="shell"><header></header><main></main><form id="ask"></form><footer></footer><div id="mask" hidden><section id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"></section></div><div id="toast" hidden></div></div>
+<script>
+'use strict';
+const os='@PLATFORM@',win=os==='windows',panel=document.documentElement.className==='panel', $=sel=>document.querySelector(sel);
+const icons={
+ logo:'<g fill="none" stroke-width="2.6"><circle cx="4" cy="6" r="2.5"/><circle cx="20" cy="6" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M9 6h6M6 11l3 4m9-4-3 4" stroke-dasharray=".1 3"/></g>',
+ gear:'<path d="m9 4 .8-2h4.4l.8 2 2 1 2-.3 2.2 3.6L20 10v4l1.2 1.7-2.2 3.6-2-.3-2 1-.8 2H9.8L9 20l-2-1-2 .3-2.2-3.6L4 14v-4L2.8 8.3 5 4.7l2 .3Z"/><circle cx="12" cy="12" r="3.3"/>',
+ happ:'<path fill="white" stroke="none" d="M12 1 3 4v8q0 7 9 11 9-4 9-11V4Z"/><rect x="8" y="10" width="8" height="7" rx="1.4" fill="#5953dd" stroke="none"/><path stroke="#5953dd" d="M9.5 11V9a2.5 2.5 0 0 1 5 0v2"/>',
+ tg:'<path d="M2 10 22 2l-7 20-3.6-8.3Z" fill="white"/><path d="m10 14 10-10" stroke="#228eea"/>',
+ zap:'<path fill="white" d="m14 2-9 12h6l-1 8 9-12h-6Z"/><path d="m2 3 19 19" stroke="#aa4de6" stroke-width="4"/><path d="m2 3 19 19"/>',
+ right:'<path d="m9 5 7 7-7 7"/>',up:'<path d="M12 20V4m-7 7 7-7 7 7"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',refresh:'<path d="M20 9a8 8 0 1 0 .1 6M20 4v5h-5"/>',spark:'<path fill="currentColor" d="m9 4 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm10-3 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>'
+};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+icons[k]+'</svg>';
+const names={happ:'Happ',tg:'TG WS Proxy',zap:'Zapret'}, apps=Object.keys(names);
+let state,lang='ru',serial=0,waits=new Map(),busy=false,reports={},modalID=0,lastButton,timer;
+const t=(ru,en)=>lang==='ru'?ru:en;
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const title=id=>'<span class="icon '+id+'">'+icon(id)+'</span>';
+const btn=(label,action,id='',style='')=>'<button class="btn '+style+'" data-do="'+action+'" data-id="'+id+'">'+label+'</button>';
+const row=(label,act,id,sub='')=>'<button class="line" data-do="'+act+'" data-id="'+id+'"><span>'+label+(sub?'<br><small>'+sub+'</small>':'')+'</span>'+icon('right')+'</button>';
+function rpc(Action,App='',Value=''){
+ return new Promise((resolve,reject)=>{
+  const ID=++serial,q={ID,Action,App,Value,Key:'@TOKEN@'};
+  const timeout=setTimeout(()=>{waits.delete(ID);reject('timeout')},25000);
+  waits.set(ID,{resolve,reject,timeout});
+  if(win)window.nativeFlow(q);else window.webkit.messageHandlers.flow.postMessage(JSON.stringify(q));
+ })
+}
+window.receive=({ID,Data,Error})=>{const cb=waits.get(ID);if(!cb)return;clearTimeout(cb.timeout);waits.delete(ID);if(Error)cb.reject(Error);else cb.resolve(Data)};
+window.dismiss=()=>{if(!panel)return;$('#shell').classList.add('out');setTimeout(()=>window.webkit.messageHandlers.flow.postMessage('dismiss'),210)};
+function notify(s){clearTimeout(timer);$('#toast').textContent=s;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,4300)}
+function dialog(label,content,id){
+ if($('#mask').hidden)lastButton=document.activeElement;
+ ++modalID;
+ $('#mask').hidden=false;
+ $('#modal').innerHTML='<div class="flex">'+(id?title(id):'')+'<h2 class="grow" id="mt">'+label+'</h2><button class="round" data-do="close" aria-label="'+t('Закрыть','Close')+'">'+icon('close')+'</button></div>'+content+'<div class="error" role="alert"></div>';
+ $('#modal').scrollTop=0;$('#modal button').focus({preventScroll:true})
+}
+function closeModal(){modalID++;$('#mask').hidden=true;lastButton?.focus?.()}
+function status(id,s){
+ if(!s.Installed)return [t('Установить','Install'),'blue','install'];
+ if(id==='tg'&&s.Busy)return [t('Порт занят','Port busy'),'bad','check'];
+ if(id==='tg'&&s.Connected)return [t('Подключён','Connected'),'good','check'];
+ if(id==='tg'&&s.Listening)return [t('Прокси готов','Ready'),'good','check'];
+ if(s.Running)return [t('Запущен','Running'),id==='tg'?'':'good','check'];
+ return [t('Выключен','Off'),'','check']
+}
+function render(){
+ const prefs=state.Settings;lang=prefs.Language||(navigator.language.startsWith('ru')?'ru':'en');document.documentElement.lang=lang;
+ const check=t('Проверить','Check'),opts=t('Настройки','Settings');
+ const bad=Object.values(reports).filter(x=>!x.ok).length, n=Object.keys(reports).length;
+ const summary=busy?t('Проверяю…','Checking…'):bad?t('Сбой · ','Failed · ')+bad:n===3?t('Готово','Checked'):check;
+ $('header').innerHTML='<button class="brand" data-do="settings" aria-label="'+opts+'" title="'+opts+'">'+icon('logo')+icon('gear')+'</button><div class="grow"><h1>Flow</h1><small>'+t('Сетевые подключения','Connections')+'</small></div>'+btn(icon('refresh')+summary,'all','',busy?'':bad?'bad outline':n===3?'good outline':'blue')+(panel?'<button class="round" data-do="dismiss">'+icon('close')+'</button>':'');
+ const main='<div class="card">'+apps.map(id=>{
+  const s=state.Apps[id], [label,c,a]=status(id,s), r=reports[id],sub={happ:t('VPN по подписке','VPN subscription'),tg:'Telegram',zap:t('Discord и YouTube','Discord & YouTube')}[id];
+  return '<div class="row"><button class="service" data-do="details" data-id="'+id+'">'+title(id)+'<span>'+names[id]+'<small>'+sub+'</small></span></button><button class="pill '+(r&&!r.ok&&s.Installed?'bad outline':c)+'" data-do="'+(r&&s.Installed?'report':a)+'" data-id="'+id+'">'+(s.Installed?'<i></i>':'')+(r&&!r.ok&&s.Installed?t('Сбой','Failed'):label)+'</button><button class="arrow" aria-label="'+names[id]+'" data-do="details" data-id="'+id+'">'+icon('right')+'</button></div>'
+ }).join('')+'</div><h3>'+t('Запуск','Startup')+'</h3><div class="card"><label class="line">'+t('Запускать Flow при входе','Start Flow at sign-in')+'<input type="checkbox" id="auto" '+(state.Auto?'checked':'')+'></label>'+(!win?row(t('Закрепление в Waybar','Pin to Waybar'),'waybar',''):'')+'</div>';
+ if($('main').innerHTML!==main)$('main').innerHTML=main;
+ if(!$('#ask input'))$('#ask').innerHTML=icon('spark')+'<input maxlength="280" autocomplete="off"><button aria-label="Help">'+icon('up')+'</button>';
+ $('#ask input').placeholder=t('Что не работает?','What isn’t working?');
+ $('footer').innerHTML='<button data-do="settings">'+icon('gear')+opts+'</button><span class="grow"></span><button data-do="versions">'+(win?'Windows':'Arch Linux')+' · '+state.Version+'</button>';
+}
+async function refresh(){
+ const s=await rpc('scan');
+ for(const id of apps){if(JSON.stringify(state?.Apps[id])!==JSON.stringify(s.Apps[id])||Date.now()-(reports[id]?.time||0)>120000)delete reports[id]}
+ state=s;render()
+}
+function install(id){
+ if(id==='happ'){
+  dialog(t('Откуда скачать Happ?','Where to get Happ?'),'<p>'+t('Выбери источник. Откроется страница загрузки.','Choose a source to open the download page.')+'</p><div class="card">'+row(t('Официальный сайт Happ','Official Happ website'),'website',id,'www.happ.su')+row('GitHub','download',id,'Happ-proxy / happ-desktop')+'</div><p class="muted">'+t('Для этой системы выбери ','Choose ')+(win?'setup-Happ.x64.exe':'Happ.linux.x64.pkg.tar.zst')+'</p>','happ');return
+ }
+ const info=id==='tg'?(win?'TgWsProxy_windows.exe':'TgWsProxy_linux_amd64 · AUR: tg-ws-proxy-bin'):(win?'Flowseal / zapret-discord-youtube · service.bat':'bol-van / zapret · zapret.service');
+ dialog(names[id],'<p>'+t('Установи приложение из официального репозитория и запусти его. Вернись в Flow для проверки.','Install and start the app from its official repository. Return to Flow to check it.')+'</p><p class="muted">'+info+'</p>'+btn(t('Открыть GitHub','Open GitHub'),'download',id,'primary'),id)
+}
+function settings(){
+ dialog(t('Настройки','Settings'),'<div class="card" style="margin-top:14px"><label class="line">'+t('Язык','Language')+'<select id="language"><option value="">'+t('Системный','System')+'</option><option value="ru">Русский</option><option value="en">English</option></select></label>'+apps.map(id=>row(names[id],'details',id)).join('')+(!win?row('Waybar','waybar',''):'')+row(t('Версии приложений','App releases'),'versions','')+'</div><p class="muted">Flow '+state.Version+' · '+(win?'Windows':'Arch Linux')+' · x64</p>');
+ $('#language').value=state.Settings.Language
+}
+function details(id){
+ const s=state.Apps[id],line=status(id,s)[0];
+ let html='<p>'+ (s.Installed?line:t('Приложение не найдено','App not found'))+'</p><div class="actions">';
+ if(!s.Installed)html+=btn(t('Установить','Install'),'install',id,'blue');
+ if(id!=='zap'&&s.Path)html+=btn(t('Открыть','Open'),'open',id,'blue');
+ if(id==='tg'&&s.Listening)html+=btn(t('Открыть в Telegram','Open in Telegram'),'telegram',id,'blue');
+ if(id==='zap'&&s.Service)html+=s.Running?btn(t('Остановить','Stop'),'stop',id)+btn(t('Перезапустить','Restart'),'restart',id):btn(t('Запустить','Start'),'start',id,'blue');
+ html+=btn(t('Проверить','Check'),'check',id)+'</div>';
+ if(id==='zap'){
+  html+='<p class="muted">'+(s.Service?t('Изменения службы могут потребовать прав администратора.','Service controls may require administrator rights.'):t('Для управления нужна установленная служба ','Controls require an installed service named ')+(win?'zapret (service.bat)':'zapret.service'))+'</p>'+btn('GitHub','download',id)
+ }else{
+  html+='<h3>'+t('Путь к приложению','Application path')+'</h3><div class="field"><input id="path" placeholder="'+esc(s.Path||t('Полный путь','Full path'))+'" value="'+esc(state.Settings.Paths[id])+'">'+btn(t('Сохранить','Save'),'path',id)+'</div><p class="muted">'+t('Очисти поле для автоматического поиска.','Clear the field to restore automatic detection.')+'</p>';
+  if(id==='tg')html+='<h3>'+t('Порт для проверки','Port to check')+'</h3><div class="field"><input type="number" id="port" min="1" max="65535" placeholder="'+s.Port+'" value="'+(state.Settings.Port||'')+'">'+btn(t('Сохранить','Save'),'port',id)+'</div><p class="muted">'+t('По умолчанию берётся из TG WS Proxy. Сама настройка прокси не меняется.','Defaults to the TG WS Proxy setting. The proxy configuration stays unchanged.')+'</p>';
+  if(id==='happ')html+='<p class="muted">'+t('Сервер и подписка настраиваются в Happ.','Manage subscriptions and servers in Happ.')+'</p>'
+ }
+ dialog(names[id],html,id)
+}
+function waybar(){
+ dialog('Waybar','<p>'+t('Добавить Flow справа в Waybar? Левый клик открывает и закрывает панель, правый — обычное окно.','Add Flow to the right side of Waybar? Left-click to toggle the panel. Right-click for a window.')+'</p><p class="muted">'+t('Перед изменением Flow создаст резервную копию файла настроек Waybar. Применится при следующем запуске Waybar.','Flow saves a backup before editing the Waybar configuration. Restart Waybar to apply.')+'</p><div class="actions">'+btn(t('Закрепить','Pin'),'pin','','primary')+btn(t('Открепить','Unpin'),'unpin')+'</div><details class="copy"><summary>'+t('Добавить вручную','Manual setup')+'</summary><p>'+t('Добавь «custom/flow» в список modules-right. В корень конфигурации вставь','Add custom/flow to modules-right. Add the following top-level entry')+'</p><code>"custom/flow": {"format": "∵ Flow", "on-click": "/usr/bin/flow --panel", "on-click-right": "/usr/bin/flow"}</code></details>')
+}
+function diagnose(id,{state:s,tests}){
+ const make=(ok,heading,lines,act)=>({ok,heading,lines,act,time:Date.now()});
+ if(!s.Installed)return make(false,t('Flow не нашёл приложение','App not found'),[t('Если приложение уже установлено, открой его и повтори проверку. Иначе нажми «Установить».','If already installed, open the app and retry. Otherwise click Install.')],'install');
+ if(id==='tg'&&s.Busy)return make(false,t('Flow не смог подтвердить, что порт принадлежит прокси','Flow can’t confirm the proxy owns this port'),[t('Открой настройки TG WS Proxy и сравни порт с номером ','Open TG WS Proxy settings and compare its port with ')+s.Port+'.',t('Если номера разные, укажи в Flow порт из TG WS Proxy. Если совпадают, закрой лишнюю копию прокси и проверь ещё раз.','If different, enter the proxy port in Flow. If they match, close any duplicate proxy instance and retry.')],'details');
+ if(!s.Running)return make(false,t('Приложение не запущено','App is not running'),[id==='zap'?t('Запусти службу Zapret и подтверди действие, если система спросит.','Start the Zapret service and confirm if prompted.'):t('Открой приложение и подожди несколько секунд. Затем повтори проверку.','Open the app, wait a few seconds, then check again.')],id==='zap'&&s.Service?'start':s.Path?'open':'details');
+ if(id==='tg'){
+  if(!s.Listening)return make(false,t('Прокси пока не принимает подключения','Proxy not ready yet'),[t('Подожди несколько секунд и повтори проверку. Если это повторяется, сравни номер порта в TG WS Proxy и Flow. Flow проверяет ','Wait a few seconds and try again. Check the port in TG WS Proxy. Flow is checking ')+s.Port+'.'],'details');
+  if(!s.Connected)return make(false,t('Подключение Telegram пока не видно','No Telegram connection detected'),[t('Открой Telegram Desktop. Нажми «Открыть в Telegram» и подтверди подключение.','Start Telegram Desktop. Click Open in Telegram and confirm.'),t('Открой чат и повтори проверку. Flow может не видеть соединения приложений в изолированной среде.','Open a chat and try again. Sandboxed apps may hide their connections.')],'telegram');
+  return make(true,t('Telegram подключён через прокси','Telegram is using the proxy'),[t('Открой новое фото. Если оно зависло, открой сайт в браузере. Если сайты работают, перезапусти TG WS Proxy через его меню и открой фото снова.','Try opening a new photo. If it hangs, check a website. If websites work, restart TG WS Proxy from its menu and retry.')],'details')
+ }
+ const failed=Object.keys(tests).filter(k=>!tests[k]);
+ if(id==='happ')return make(!failed.length,failed.length?t('Сайт Apple не ответил','Apple did not respond'):t('Happ запущен, сайт Apple открылся','Happ is running and Apple responded'),[t('Этот тест не подтверждает, что трафик идёт через VPN. Открой Happ и посмотри статус подключения.','This test cannot verify VPN routing. Open Happ to check your connection.'),t('Если нужный сайт не открывается, выбери другой сервер в Happ и попробуй снова.','If a website won’t load, pick another server in Happ and try again.')],s.Path?'open':'details');
+ return failed.length?make(false,t('Нет ответа от ','No response from ')+failed.join(', '),[t('Открой сайт в браузере. Если он работает, ничего не меняй и повтори проверку через минуту.','Try the website in a browser. If it works, leave your settings alone and retry in a minute.'),t('Если не открываются и другие сайты, проверь Wi-Fi. Если проблема только с этим сервисом, перезапусти Zapret.','If other websites also fail, check your Wi-Fi. If only this service fails, restart Zapret.')],s.Service?'restart':'details'):make(true,t('Discord и YouTube ответили','Discord and YouTube responded'),[t('Для проверки видео запусти ролик, для звука зайди в голосовой канал Discord.','Play a video to test playback or join a Discord voice channel to check audio.')],'details')
+}
+const actionName=a=>({install:t('Установить','Install'),details:t('К настройкам','Settings'),start:t('Запустить','Start'),restart:t('Перезапустить','Restart'),stop:t('Остановить','Stop'),open:t('Открыть','Open'),telegram:t('Открыть в Telegram','Open in Telegram')})[a];
+function report(id){
+ const r=reports[id];if(!r)return check(id);
+ dialog(names[id],'<h3 class="copy" style="color:var(--'+(r.ok?'green':'red')+')">'+esc(r.heading)+'</h3><ol class="steps">'+r.lines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ol><div class="actions">'+btn(actionName(r.act),r.act,id,'primary')+btn(t('Повторить','Retry'),'check',id)+'</div>',id)
+}
+function summary(){
+ dialog(t('Результаты проверки','Check results'),'<div class="card" style="margin-top:12px">'+apps.filter(k=>reports[k]).map(k=>row('<span style="color:var(--'+(reports[k].ok?'green':'red')+')">'+names[k]+'</span>','report',k,esc(reports[k].heading))).join('')+'</div><div class="actions">'+btn(t('Повторить','Retry'),'recheck')+'</div>')
+}
+async function check(id){
+ if(busy)return;
+ busy=true;render();const which=id?[id]:apps;
+ dialog(t('Проверяю…','Checking…'),'<p>'+which.map(k=>names[k]).join(' · ')+'</p>');const ticket=modalID;
+ try{
+  const results=await Promise.all(which.map(k=>rpc('check',k)));
+  which.forEach((k,i)=>{reports[k]=diagnose(k,results[i]);state.Apps[k]=results[i].state});
+  if(ticket===modalID)id?report(id):summary()
+ }finally{busy=false;render()}
+}
+async function versions(){
+ dialog(t('Версии','Versions'),'<p>GitHub · '+t('Проверяю…','Checking…')+'</p>');const ticket=modalID;
+ const v=await rpc('versions');if(ticket!==modalID)return;
+ dialog(t('Последние версии','Latest releases'),'<p>Flow '+state.Version+'</p><div class="card">'+apps.map(id=>row(names[id],'download',id,esc(v[id]||t('Нет ответа','Unavailable'))+' · GitHub')).join('')+'</div><p class="muted">'+t('Показаны версии на GitHub. Нажми на название, чтобы открыть страницу выпуска.','These versions are from GitHub. Click a name to open the release page.')+'</p>')
+}
+function advice(){
+ const input=$('#ask input'),question=input.value.toLowerCase().trim();
+ const ids=[/happ|vpn|хап|впн/.test(question),/telegram|теле[гж]|тг|tg\b|прокси|proxy|фото|photo/.test(question),/zapret|запрет|ютуб|youtube|дискорд|discord/.test(question)];
+ if(ids.filter(Boolean).length===1&&!/python|питон|скрипт|стих|рецепт|write code/.test(question))return check(apps[ids.indexOf(true)]);
+ dialog(t('С чем нужна помощь?','What needs checking?'),'<p>'+t('Я помогаю с подключениями. Выбери приложение, чтобы проверить его и получить подсказку.','I can help troubleshoot connections. Choose an app to check it and get help.')+'</p><div class="card">'+apps.map(id=>row(names[id],'check',id)).join('')+'</div>')
+}
+function failure(err){
+ const msg={
+  link:t('Не удалось прочитать параметры. Открой TG WS Proxy и выбери Open in Telegram в его меню.','Open TG WS Proxy and select Open in Telegram in its menu.'),
+  path:t('Проверь путь и имя файла. Если приложение уже запущено, открой его через значок на панели системы.','Check the full path and original file name. Use the system tray if already running.'),
+  port:t('Укажи номер порта от 1 до 65535.','Enter a port from 1 to 65535.'),
+  pin:t('Не удалось безопасно изменить конфигурацию. Используй ручную настройку ниже.','Unable to safely modify the configuration. Use manual setup.'),
+  service:win?t('Открой «Службы» в Windows. Найди zapret и выбери действие от имени администратора.','Open Windows Services, find zapret and use administrator permissions.'):t('Проверь, что служба zapret установлена и разрешение на изменение подтверждено.','Check that zapret.service is installed and the action was authorized.'),
+  open:t('Проверь, установлен ли браузер или Telegram.','Check that your browser or Telegram is installed.')
+ }[err]||t('Действие не выполнено. Проверь права и попробуй снова.','Couldn’t complete this action. Check permissions and retry.');
+ if($('#mask').hidden)notify(msg);else $('#modal .error').textContent=msg
+}
+async function perform(a,id,b){
+ switch(a){
+ case 'close':return closeModal();
+ case 'dismiss':return window.dismiss();
+ case 'install':return install(id);
+ case 'settings':return settings();
+ case 'details':return details(id);
+ case 'versions':return versions();
+ case 'waybar':return waybar();
+ case 'all':if(Object.keys(reports).length===3||Object.values(reports).some(r=>!r.ok))return summary();
+ case 'recheck':return check();
+ case 'report':return report(id);
+ case 'check':return check(id);
+ case 'start':case 'restart':case 'stop':
+  return dialog(actionName(a)+' Zapret?','<p>'+t('Соединение может ненадолго прерваться. Система может запросить разрешение.','Your connection may briefly drop. The system may request permission.')+'</p><div class="actions">'+btn(actionName(a),'service',a,'primary')+btn(t('Отмена','Cancel'),'close')+'</div>','zap');
+ }
+ const ticket=modalID;b.disabled=true;
+ try{
+  if(a==='port'||a==='path'){await rpc(a,id,$('#'+a).value.trim()||(a==='port'?'0':''));await refresh();if(ticket===modalID)details(id);return}
+  if(a==='service'){await rpc(a,'zap',id);delete reports.zap}
+  else await rpc(a,id);
+  if(ticket===modalID)closeModal();
+  if(a==='pin'||a==='unpin')notify(t('Перезапусти Waybar, чтобы применить изменения.','Restart Waybar to apply changes.'));
+  await refresh()
+ }finally{b.disabled=false}
+}
+document.addEventListener('click',e=>{
+ if(e.target===$('#mask'))return closeModal();
+ const b=e.target.closest('button[data-do]');if(b)perform(b.dataset.do,b.dataset.id||'',b).catch(failure)
+});
+document.addEventListener('change',async e=>{
+ const b=e.target;try{
+ if(b.id==='language'){await rpc('language','',b.value);reports={};await refresh();settings()}
+ if(b.id==='auto'){await rpc('auto','',b.checked?'on':'off');await refresh()}
+ }catch(err){if(b.id==='auto')b.checked=!b.checked;failure(err)}
+});
+$('#ask').onsubmit=e=>{e.preventDefault();advice()?.catch(failure)};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(!$('#mask').hidden)closeModal();else window.dismiss()}
+ if(e.key==='Tab'&&!$('#mask').hidden){
+ const list=$('#modal').querySelectorAll('button:not(:disabled),input,select,summary'),first=list[0],last=list[list.length-1];
+ if(document.activeElement===(e.shiftKey?first:last)){e.preventDefault();(e.shiftKey?last:first).focus()}
+ }
+});
+let scanning=false;
+async function tick(){if(scanning||busy||(state&&document.hidden)||!$('#mask').hidden)return;scanning=true;try{await refresh()}catch(e){failure(e)}finally{scanning=false}}
+window.addEventListener('focus',tick);tick();setInterval(tick,7000)
+</script></body></html>

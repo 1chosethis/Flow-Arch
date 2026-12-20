@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Flow
+Comment=Manage Happ, TG WS Proxy and Zapret
+Comment[ru]=Управление Happ, TG WS Proxy и Zapret
+Exec=/usr/bin/flow
+Icon=flow
+Terminal=false
+Categories=Network;Utility;
+StartupNotify=false
