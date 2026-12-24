@@ -22,7 +22,7 @@ import (
 //go:embed ui.html
 var ui string
 
-const version = "1.0.0"
+const version = "2.0.0"
 
 var cfg, _ = os.UserConfigDir()
 var home, _ = os.UserHomeDir()
@@ -39,6 +39,7 @@ type response struct {
 	Error string
 }
 type prefs struct {
+	Shield   shieldPrefs
 	Language string
 	Port     int
 	Paths    map[string]string
@@ -247,6 +248,12 @@ func handle(q request) (any, string) {
 	if q.Key != key {
 		return nil, "invalid"
 	}
+	if strings.HasPrefix(q.Action, "shield-") {
+		if q.App != "" {
+			return nil, "invalid"
+		}
+		return shieldAction(q)
+	}
 	repo, known := repos[q.App]
 	if !known && q.App != "" {
 		return nil, "invalid"
@@ -360,7 +367,7 @@ func handle(q request) (any, string) {
 	return true, ""
 }
 func html(panel bool) string {
-	doc := strings.ReplaceAll(ui, "@PLATFORM@", runtime.GOOS)
+	doc := strings.ReplaceAll(strings.Replace(ui, "/* SHIELD_SCRIPT */", shieldUI+"\n"+communityUI+"\n"+knowledgeUI, 1), "@PLATFORM@", runtime.GOOS)
 	doc = strings.ReplaceAll(doc, "@TOKEN@", key)
 	return strings.ReplaceAll(doc, "@MODE@", map[bool]string{true: "panel", false: "normal"}[panel])
 }

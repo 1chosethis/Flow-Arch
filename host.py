@@ -30,7 +30,7 @@ def on_activate(app):
         return
     win = Gtk.ApplicationWindow(application=app, title="Flow")
     win.set_icon_name("flow")
-    win.set_default_size(438 if panel else 482, 490 if panel else 560)
+    win.set_default_size(426, 412)
     if layer:
         win.set_decorated(False)
         win.set_resizable(False)
@@ -47,7 +47,7 @@ def on_activate(app):
             layer.set_margin(win, edge, gap)
     manager = WebKit2.UserContentManager()
     view = WebKit2.WebView.new_with_user_content_manager(manager)
-    view.set_background_color(Gdk.RGBA(0.08, 0.085, 0.12, 0 if layer else 1))
+    view.set_background_color(Gdk.RGBA(0.047, 0.043, 0.055, 0 if layer else 1))
     view.get_settings().set_enable_developer_extras(False)
     view.connect("context-menu", lambda *_: True)
     def message(_, result):
